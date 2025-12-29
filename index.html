@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>PHILIPPINE FLEET</title>
+
+<style>
+:root {
+  --primary: #000945;
+  --secondary: #141F64;
+  --white: #ffffff;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: var(--primary);
+  color: white;
+  overflow-x: hidden;
+}
+
+/* HEADER */
+.header {
+  background: var(--secondary);
+  padding: 15px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+}
+
+.menu-btn {
+  font-size: 30px;
+  cursor: pointer;
+}
+
+.title {
+  text-align: center;
+  flex: 1;
+}
+
+.title h1 {
+  font-size: 26px;
+  letter-spacing: 2px;
+}
+
+.title span {
+  font-size: 13px;
+  opacity: 0.9;
+}
+
+.logo-right img {
+  height: 55px;
+}
+
+/* MENU DRAWER */
+.menu {
+  position: fixed;
+  top: 0;
+  left: -260px;
+  width: 260px;
+  height: 100%;
+  background: #0b1450;
+  padding: 20px;
+  transition: 0.3s ease;
+  z-index: 1000;
+}
+
+.menu.active {
+  left: 0;
+}
+
+.menu h3 {
+  margin-bottom: 15px;
+}
+
+.menu a {
+  display: block;
+  color: white;
+  text-decoration: none;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.2);
+}
+
+/* SLIDER AREA */
+.slider-wrapper {
+  position: relative;
+  margin: 25px auto;
+  width: 90%;
+  max-width: 900px;
+  height: 300px;
+  background: rgba(255,255,255,0.05);
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.slider-bg {
+  position: absolute;
+  inset: 0;
+  background-image: url("https://i.ibb.co/sd6k7q0v/1587819944-131772177194391-1765288558319.png");
+  background-size: cover;
+  background-position: center;
+  opacity: 0.15;
+}
+
+.slides {
+  display: flex;
+  height: 100%;
+  transition: transform 0.5s ease;
+  position: relative;
+  z-index: 2;
+}
+
+.slide {
+  min-width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.slide img {
+  max-width: 95%;
+  max-height: 90%;
+  border-radius: 8px;
+}
+
+/* SLIDER BUTTONS */
+.slider-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(20,31,100,0.8);
+  border: none;
+  color: white;
+  font-size: 30px;
+  width: 45px;
+  height: 45px;
+  cursor: pointer;
+  border-radius: 50%;
+  z-index: 5;
+}
+
+.prev { left: 10px; }
+.next { right: 10px; }
+
+/* UNITS GRID */
+.units {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+  padding: 25px;
+}
+
+.unit-card {
+  background: var(--secondary);
+  border-radius: 12px;
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.unit-card:hover {
+  transform: scale(1.03);
+  background: #1b2a85;
+}
+
+.unit-card img {
+  width: 55px;
+  height: 55px;
+  object-fit: contain;
+}
+
+.unit-card span {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+/* UNIT INFO SLIDE */
+.unit-info {
+  position: fixed;
+  right: -100%;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(#000945, #141F64);
+  padding: 25px;
+  transition: 0.4s ease;
+  z-index: 999;
+}
+
+.unit-info.active {
+  right: 0;
+}
+
+.unit-info h2 {
+  margin-top: 40px;
+  font-size: 28px;
+}
+
+.unit-info p {
+  margin-top: 15px;
+  line-height: 1.6;
+  opacity: 0.9;
+}
+
+.close-btn {
+  font-size: 28px;
+  cursor: pointer;
+}
+
+/* FOOTER */
+footer {
+  background: #0b1450;
+  padding: 15px;
+  text-align: center;
+  font-size: 14px;
+  opacity: 0.8;
+}
+</style>
+</head>
+
+<body>
+
+<!-- MENU -->
+<div class="menu" id="menu">
+  <h3>Menu</h3>
+  <a href="#">Home</a>
+  <a href="#">Information</a>
+  <a href="#">Units</a>
+  <a href="#">Gallery</a>
+  <a href="#">Contact</a>
+</div>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="menu-btn" onclick="toggleMenu()">☰</div>
+
+  <div class="title">
+    <h1>PHILIPPINE FLEET</h1>
+    <span>PHILIPPINE NAVY ROBLOX ROLEPLAY</span>
+  </div>
+
+  <div class="logo-right">
+    <img src="https://i.ibb.co/FkQ3dm5J/1763783417620.png">
+  </div>
+</div>
+
+<!-- SLIDER -->
+<div class="slider-wrapper">
+  <div class="slider-bg"></div>
+
+  <button class="slider-btn prev" onclick="prevSlide()">‹</button>
+  <button class="slider-btn next" onclick="nextSlide()">›</button>
+
+  <div class="slides" id="slides">
+    <div class="slide"><img src="https://i.ibb.co/jPN7YzBG/image-1.png"></div>
+    <div class="slide"><img src="https://i.ibb.co/PZGYbPzk/Roblox-Screen-Shot20251221-175647560.png"></div>
+    <div class="slide"><img src="https://i.ibb.co/jk4qZdLs/Roblox-Screen-Shot20251216-211816460.png"></div>
+    <div class="slide"><img src="https://i.ibb.co/sd6k7q0v/1587819944-131772177194391-1765288558319.png"></div>
+  </div>
+</div>
+
+<!-- UNITS -->
+<div class="units">
+
+  <div class="unit-card" onclick="openUnit('FTDC')">
+    <img src="https://i.ibb.co/fzpsF58n/1766644746461.png">
+    <span>FTDC</span>
+  </div>
+
+  <div class="unit-card" onclick="openUnit('SAF')">
+    <img src="https://i.ibb.co/qMrXMgpW/1763783394850.png">
+    <span>SAG</span>
+  </div>
+
+  <div class="unit-card" onclick="openUnit('LCF')">
+    <img src="https://i.ibb.co/DHFD6qM8/1763783384257.png">
+    <span>LCF</span>
+  </div>
+
+  <div class="unit-card" onclick="openUnit('OCF')">
+    <img src="https://i.ibb.co/TxWJQwkR/1763783476384.png">
+    <span>OCF</span>
+  </div>
+
+  <div class="unit-card" onclick="openUnit('FSG')">
+    <img src="https://i.ibb.co/39rZBmc7/1766644755386.png">
+    <span>FSG</span>
+  </div>
+
+  <div class="unit-card" onclick="openUnit('NAWF')">
+    <img src="https://i.ibb.co/JWfQZTsN/1763783463335.png">
+    <span>NAWF</span>
+  </div>
+
+</div>
+
+<!-- UNIT INFO PANEL -->
+<div class="unit-info" id="unitInfo">
+  <div class="close-btn" onclick="closeUnit()">✕</div>
+  <h2 id="unitTitle"></h2>
+  <p id="unitDesc"></p>
+</div>
+
+<footer>
+  © 2025 Philippine Fleet — Roblox Roleplay
+</footer>
+
+<script>
+let index = 0;
+
+function showSlide() {
+  document.getElementById("slides").style.transform =
+    "translateX(" + (-index * 100) + "%)";
+}
+
+function nextSlide() {
+  index = (index + 1) % 4;
+  showSlide();
+}
+
+function prevSlide() {
+  index = (index - 1 + 4) % 4;
+  showSlide();
+}
+
+function toggleMenu() {
+  document.getElementById("menu").classList.toggle("active");
+}
+
+function openUnit(name) {
+  document.getElementById("unitInfo").classList.add("active");
+  document.getElementById("unitTitle").innerText = name;
+  document.getElementById("unitDesc").innerText =
+    name + " is a specialized command unit of the Philippine Fleet responsible for operational readiness, discipline, and mission execution within the Roblox roleplay environment.";
+}
+
+function closeUnit() {
+  document.getElementById("unitInfo").classList.remove("active");
+}
+</script>
+
+</body>
+</html>
